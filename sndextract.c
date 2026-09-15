@@ -29,16 +29,21 @@ void work(const char *file);
 int main(int argc, char *argv[])
 {
  show_intro();
- if (argc<2)
+ switch (argc)
  {
+  case 1:
   show_message("You must give a target file name as the command-line argument!");
   exit(COMMAND_LINE_ARGUMENTS_ERROR);
- }
- else
- {
+  break;
+  case 2:
   show_message("Working...");
   work(argv[1]);
   show_message("The work has been finished");
+  break;
+  default:
+  show_message("You gave too many command-line arguments");
+  exit(COMMAND_LINE_ARGUMENTS_ERROR);
+  break;
  }
  return 0;
 }
@@ -46,9 +51,9 @@ int main(int argc, char *argv[])
 void show_intro()
 {
  putchar('\n');
- puts("SND EXTRACT 2.7.5");
+ puts("SND EXTRACT 2.7.6");
  puts("Mugen sound extractor by Popov Evgeniy Alekseyevich, 2008-2026 years");
- puts("This program is distributed under the GNU GENERAL PUBLIC LICENSE");
+ puts("This program is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms");
 }
 
 void show_message(const char *message)
