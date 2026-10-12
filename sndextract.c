@@ -10,6 +10,7 @@ FILE *open_input_file(const char *name);
 FILE *create_output_file(const char *name);
 void read_data(void *data,const size_t length,FILE *input);
 void write_data(const void *data,const size_t length,FILE *output);
+unsigned long int get_position(FILE *target);
 void go_offset(FILE *target,const unsigned long int offset);
 char *get_memory(const size_t length);
 void check_signature(const char *signature);
@@ -51,7 +52,7 @@ int main(int argc, char *argv[])
 void show_intro()
 {
  putchar('\n');
- puts("SND EXTRACT 2.7.6");
+ puts("SND EXTRACT 2.7.7");
  puts("Mugen sound extractor by Popov Evgeniy Alekseyevich, 2008-2026 years");
  puts("This program is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms");
 }
@@ -123,6 +124,18 @@ void write_data(const void *data,const size_t length,FILE *output)
   exit(WRITE_DATA_ERROR);
  }
 
+}
+
+unsigned long int get_position(FILE *target)
+{
+ long int position=0;
+ position=ftell(target);
+ if (position==-1)
+ {
+  show_error("Can't get the current position");
+  exit(GET_FILE_POSITION_ERROR);
+ }
+ return position;
 }
 
 void go_offset(FILE *target,const unsigned long int offset)
@@ -299,7 +312,7 @@ void extract(FILE *input,const char *name)
  unsigned long int length=0;
  subhead snd_subhead;
  snd_subhead=read_subhead(input);
- length=snd_subhead.next_offset-ftell(input);
+ length=snd_subhead.next_offset-get_position(input);
  write_output_file(input,name,(size_t)length);
  go_offset(input,snd_subhead.next_offset);
 }
@@ -307,9 +320,10 @@ void extract(FILE *input,const char *name)
 void extract_last(FILE *input,const char *name,const unsigned long int snd_size)
 {
  unsigned long int length=0;
- length=ftell(input)+(unsigned long int)sizeof(subhead);
- go_offset(input,length);
- length=snd_size-ftell(input);
+ unsigned long int position=0;
+ position=get_position(input)+(unsigned long int)sizeof(subhead);
+ go_offset(input,position);
+ length=snd_size-get_position(input);
  write_output_file(input,name,(size_t)length);
 }
 
