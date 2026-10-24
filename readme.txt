@@ -2,7 +2,7 @@
 
                     Mugen sound extractor by Popov Evgeniy Alekseyevich
 
-                             Version 2.7.7
+                             Version 2.7.7.1
 
 The program description.
 
@@ -21,7 +21,7 @@ Exit codes.
 7: Can't allocate memory.
 8: The invalid format.
 9: Can't get the file size!
-10: The command-line arguments is invalid!
+10: The command-line arguments are invalid!
 
 License.
 
@@ -52,15 +52,15 @@ Version history.
 1.9.2.8: The experimental build.
 1.9.2.9-2.2.3: The stable branch.
 2.2.4-2.3: The small changes.
-2.3.1: The source code has improved. Linux support has been added.
+2.3.1: The source code has been improved. Linux support has been added.
 2.3.1.0.1: The documentation has been updated.
 2.3.2-2.3.5: The small changes.
 2.3.5.1: The makefile has been updated.
 2.3.6-2.3.9: The small changes.
-2.4: A small bug has been fixed.
+2.4: The small bug has been fixed.
 2.4.0.1-2.4.0.2: The makefile has been updated.
 2.5-2.5.4: Small changes.
-2.5.5: Visual C++ support has improved.
+2.5.5: Visual C++ support has been improved.
 2.5.5.1: The documentation has been updated.
 2.5.6: The small changes.
 2.5.6.1-2.5.6.2: The documentation has been updated.
@@ -70,12 +70,13 @@ Version history.
 2.5.9.1: The documentation has been updated.
 2.6: The small changes.
 2.6.0.1: The documentation has been updated.
-2.6.1: The extraction process has improved.
+2.6.1: The extraction process has been improved.
 2.6.2-2.6.6: The small changes.
-2.6.7: The file processing has improved.
+2.6.7: The file processing has been improved.
 2.6.8: The small changes.
-2.6.9-2.7: A small bug has been fixed.
+2.6.9-2.7: The small bug has been fixed.
 2.7.1-2.7.2: The small changes.
-2.7.3-2.7.4: The file processing has improved.
+2.7.3-2.7.4: The file processing has been improved.
 2.7.5-2.7.6: The small changes.
-2.7.7: The file processing has improved.
+2.7.7: The file processing has been improved.
+2.7.7.1: The documentation has been updated.
