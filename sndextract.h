@@ -2,13 +2,22 @@
   #pragma warning(disable : 4996)
 #endif
 
-#ifdef _WIN32
-#define DIRECTORY_SEPARATOR '\\'
-#else
-#define DIRECTORY_SEPARATOR '/'
+#ifndef _WIN32
+#define _FILE_OFFSET_BITS 64
 #endif
 
+#include <limits.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#ifdef _WIN32
+#define DIRECTORY_SEPARATOR '\\'
+#define file_seek _fseeki64
+#define file_tell _ftelli64
+#else
+#define DIRECTORY_SEPARATOR '/'
+#define file_seek fseeko
+#define file_tell ftello
+#endif

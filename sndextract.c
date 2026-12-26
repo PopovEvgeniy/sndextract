@@ -6,8 +6,10 @@ void show_intro();
 void show_message(const char *message);
 void show_error(const char *message);
 void show_progress(const unsigned long int start,const unsigned long int stop);
+void check_name(const char *name,const char *message,const int code);
 FILE *open_input_file(const char *name);
 FILE *create_output_file(const char *name);
+void close_output_file(FILE *output);
 void read_data(void *data,const size_t length,FILE *input);
 void write_data(const void *data,const size_t length,FILE *output);
 unsigned long int get_position(FILE *target);
@@ -33,7 +35,7 @@ int main(int argc, char *argv[])
  switch (argc)
  {
   case 1:
-  show_message("You must give a target file name as the command-line argument!");
+  show_error("You must give a target file name as the command-line argument!");
   exit(COMMAND_LINE_ARGUMENTS_ERROR);
   break;
   case 2:
@@ -42,7 +44,7 @@ int main(int argc, char *argv[])
   show_message("The work has been finished");
   break;
   default:
-  show_message("You gave too many command-line arguments");
+  show_error("You gave too many command-line arguments");
   exit(COMMAND_LINE_ARGUMENTS_ERROR);
   break;
  }
@@ -52,7 +54,7 @@ int main(int argc, char *argv[])
 void show_intro()
 {
  putchar('\n');
- puts("SND EXTRACT 2.7.7");
+ puts("SND EXTRACT 2.7.9");
  puts("Mugen sound extractor by Popov Evgeniy Alekseyevich, 2008-2026 years");
  puts("This program is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms");
 }
@@ -74,15 +76,29 @@ void show_progress(const unsigned long int start,const unsigned long int stop)
 {
  putchar('\r');
  printf("Amount of the extracted files: %lu from %lu",start,stop);
+ fflush(stdout);
+}
+
+void check_name(const char *name,const char *message,const int code)
+{
+ size_t length=0;
+ if (name!=NULL)
+ {
+  length=strlen(name);
+ }
+ if (length==0)
+ {
+  show_error(message);
+  exit(code);
+ }
+
 }
 
 FILE *open_input_file(const char *name)
 {
  FILE *target=NULL;
- if (name!=NULL)
- {
-  target=fopen(name,"rb");
- }
+ check_name(name,"The input file name is empty",EMPTY_SOURCE_NAME_ERROR);
+ target=fopen(name,"rb");
  if (target==NULL)
  {
   show_error("Can't open the input file");
@@ -94,16 +110,24 @@ FILE *open_input_file(const char *name)
 FILE *create_output_file(const char *name)
 {
  FILE *target=NULL;
- if (name!=NULL)
- {
-  target=fopen(name,"wb");
- }
+ check_name(name,"The output file name is empty",EMPTY_TARGET_NAME_ERROR);
+ target=fopen(name,"wb");
  if (target==NULL)
  {
   show_error("Can't create the output file");
   exit(CREATE_FILE_ERROR);
  }
  return target;
+}
+
+void close_output_file(FILE *output)
+{
+ if (fclose(output)!=0)
+ {
+  show_error("Can't close the output file correctly");
+  exit(CLOSE_FILE_ERROR);
+ }
+
 }
 
 void read_data(void *data,const size_t length,FILE *input)
@@ -128,8 +152,8 @@ void write_data(const void *data,const size_t length,FILE *output)
 
 unsigned long int get_position(FILE *target)
 {
- long int position=0;
- position=ftell(target);
+ long long int position=0;
+ position=file_tell(target);
  if (position==-1)
  {
   show_error("Can't get the current position");
@@ -140,9 +164,9 @@ unsigned long int get_position(FILE *target)
 
 void go_offset(FILE *target,const unsigned long int offset)
 {
- if (fseek(target,offset,SEEK_SET)!=0)
+ if (file_seek(target,offset,SEEK_SET)!=0)
  {
-  show_message("Can't jump to the target offset");
+  show_error("Can't jump to the target offset");
   exit(SET_FILE_POSITION_ERROR);
  }
 
@@ -172,14 +196,28 @@ void check_signature(const char *signature)
 
 unsigned long int get_file_size(FILE *target)
 {
- unsigned long int length=0;
- if (fseek(target,0,SEEK_END)!=0)
+ long long int length=-1;
+ if (file_seek(target,0,SEEK_END)!=0)
  {
   show_error("Can't get the file size!");
   exit(GET_FILE_SIZE_ERROR);
  }
- length=ftell(target);
- rewind(target);
+ length=file_tell(target);
+ if (length==-1)
+ {
+  show_error("Can't get the file size!");
+  exit(GET_FILE_SIZE_ERROR);
+ }
+ if (file_seek(target,0,SEEK_SET)!=0)
+ {
+  show_error("Can't rewind the file!");
+  exit(REWIND_FILE_ERROR);
+ }
+ if (length>INT_MAX)
+ {
+  show_error("The file is too big");
+  exit(BIG_FILE_ERROR);
+ }
  return length;
 }
 
@@ -225,7 +263,7 @@ void write_output_file(FILE *input,const char *name,const size_t length)
  FILE *output=NULL;
  output=create_output_file(name);
  fast_data_dump(input,output,length);
- fclose(output);
+ close_output_file(output);
 }
 
 size_t get_name_without_extension_length(const char *source)
