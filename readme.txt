@@ -2,7 +2,7 @@
 
                     Mugen sound extractor by Popov Evgeniy Alekseyevich
 
-                             Version 2.7.9
+                             Version 2.8
 
 The program description.
 
@@ -94,3 +94,4 @@ Version history.
 2.7.7: The file processing has been improved.
 2.7.7.1: The documentation has been updated.
 2.7.8-2.7.9: The file processing has been improved.
+2.8: The path processing has been improved.

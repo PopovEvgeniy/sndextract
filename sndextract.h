@@ -12,12 +12,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define UNIX_DIRECTORY_SEPARATOR '/'
+
 #ifdef _WIN32
 #define DIRECTORY_SEPARATOR '\\'
 #define file_seek _fseeki64
 #define file_tell _ftelli64
 #else
-#define DIRECTORY_SEPARATOR '/'
+#define DIRECTORY_SEPARATOR UNIX_DIRECTORY_SEPARATOR
 #define file_seek fseeko
 #define file_tell ftello
 #endif
